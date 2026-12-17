@@ -6,6 +6,7 @@ import RegisterPage from './pages/RegisterPage'
 import DashboardPage from './pages/DashboardPage'
 import SettingsPage from './pages/SettingsPage'
 import AssistantPage from './pages/AssistantPage'
+import VisualHelpPage from './pages/VisualHelpPage'
 
 function App() {
   return (
@@ -27,6 +28,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <AssistantPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/visual"
+            element={
+              <ProtectedRoute>
+                <VisualHelpPage />
               </ProtectedRoute>
             }
           />

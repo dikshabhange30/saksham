@@ -30,7 +30,7 @@ function DashboardPage() {
       title: t('cardVisualTitle'),
       desc: t('cardVisualDesc'),
       accent: 'border-emerald-400 hover:bg-emerald-950/60',
-      route: null,
+      route: '/visual',
     },
     {
       id: 'communication',
