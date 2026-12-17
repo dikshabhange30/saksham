@@ -1,0 +1,17 @@
+# Python virtual environment & cache
+venv/
+__pycache__/
+*.pyc
+
+# Environment secrets (NEVER commit these!)
+.env
+backend/.env
+frontend/.env
+
+# Frontend dependencies & build
+node_modules/
+dist/
+
+# Editor & OS files
+.vscode/
+.DS_Store
