@@ -4,6 +4,7 @@ from app.db.database import get_db
 from app.models.user import User, UserPreferences
 from app.schemas.auth import UserRegister, UserLogin, UserResponse, TokenResponse
 from app.core.security import hash_password, verify_password, create_access_token
+from app.core.dependencies import get_current_user
 
 router = APIRouter(prefix="/api/v1/auth", tags=["Authentication"])
 
@@ -49,3 +50,8 @@ def login_user(payload: UserLogin, db: Session = Depends(get_db)):
     # 2. Issue JWT token containing the user's ID ("sub" = subject)
     access_token = create_access_token(data={"sub": str(user.id)})
     return TokenResponse(access_token=access_token)
+
+
+@router.get("/me", response_model=UserResponse)
+def get_me(current_user: User = Depends(get_current_user)):
+    return current_user
