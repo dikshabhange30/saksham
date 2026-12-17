@@ -1,4 +1,5 @@
 from fastapi import FastAPI, Depends
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 from app.db.database import get_db
@@ -8,6 +9,20 @@ app = FastAPI(
     title="SAKSHAM API",
     description="AI-Powered Universal Assistive Web Application Backend",
     version="1.0.0",
+)
+
+# Allow our React frontend (Vite dev server) to communicate with this backend
+origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"],
 )
 
 # Register API routers
