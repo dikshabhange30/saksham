@@ -1,1 +1,36 @@
 @import "tailwindcss";
+
+/* Root font scaling — scales all Tailwind rem-based text & spacing */
+html[data-font="normal"] {
+  font-size: 16px;
+}
+
+html[data-font="large"] {
+  font-size: 18px;
+}
+
+html[data-font="extra_large"] {
+  font-size: 21px;
+}
+
+/* Large touch targets (WCAG 2.2 AA+) */
+html[data-btn="large"] button {
+  min-height: 56px;
+}
+
+/* High contrast theme (pure black, white, high-visibility yellow) */
+html[data-contrast="high"] body,
+html[data-contrast="high"] .saksham-shell {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html[data-contrast="high"] .saksham-card {
+  background-color: #000000 !important;
+  border-color: #facc15 !important;
+  color: #ffffff !important;
+}
+
+html[data-contrast="high"] button {
+  border-color: #facc15 !important;
+}

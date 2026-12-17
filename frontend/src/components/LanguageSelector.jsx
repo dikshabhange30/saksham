@@ -11,8 +11,6 @@ function LanguageSelector({ onLanguageChange }) {
 
   const handleSelect = (code) => {
     i18n.changeLanguage(code)
-    localStorage.setItem('saksham_lang', code)
-    document.documentElement.lang = code
 
     if (onLanguageChange) {
       onLanguageChange(code)

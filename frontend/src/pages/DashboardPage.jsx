@@ -1,10 +1,13 @@
+import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../hooks/useAuth'
 import LanguageSelector from '../components/LanguageSelector'
+import { speakText } from '../utils/speech'
 
 function DashboardPage() {
-  const { t } = useTranslation()
-  const { user, logout, updatePreferences } = useAuth()
+  const { t, i18n } = useTranslation()
+  const { user, preferences, logout, updatePreferences } = useAuth()
+  const navigate = useNavigate()
 
   const handleLanguageChange = async (code) => {
     try {
@@ -20,29 +23,42 @@ function DashboardPage() {
       title: t('cardAssistantTitle'),
       desc: t('cardAssistantDesc'),
       accent: 'border-sky-400 hover:bg-sky-950/60',
+      route: null,
     },
     {
       id: 'visual',
       title: t('cardVisualTitle'),
       desc: t('cardVisualDesc'),
       accent: 'border-emerald-400 hover:bg-emerald-950/60',
+      route: null,
     },
     {
       id: 'communication',
       title: t('cardCommTitle'),
       desc: t('cardCommDesc'),
       accent: 'border-amber-400 hover:bg-amber-950/60',
+      route: null,
     },
     {
       id: 'emergency',
       title: t('cardEmergencyTitle'),
       desc: t('cardEmergencyDesc'),
       accent: 'border-rose-400 hover:bg-rose-950/60',
+      route: '/settings',
     },
   ]
 
+  const handleCardClick = (card) => {
+    if (preferences?.read_aloud) {
+      speakText(card.title, preferences.ui_language || i18n.language)
+    }
+    if (card.route) {
+      navigate(card.route)
+    }
+  }
+
   return (
-    <div className="min-h-screen bg-slate-950 text-white p-6">
+    <div className="saksham-shell min-h-screen bg-slate-950 text-white p-6">
       <header className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4 pb-6 border-b-2 border-slate-800">
         <div>
           <h1 className="text-3xl font-bold text-sky-400">{t('appName')}</h1>
@@ -73,12 +89,15 @@ function DashboardPage() {
             <button
               key={card.id}
               type="button"
-              className={`text-left p-8 rounded-2xl bg-slate-900 border-2 transition cursor-pointer focus:outline-none focus:ring-4 focus:ring-white ${card.accent}`}
+              onClick={() => handleCardClick(card)}
+              className={`saksham-card text-left p-8 rounded-2xl bg-slate-900 border-2 transition cursor-pointer focus:outline-none focus:ring-4 focus:ring-white ${card.accent}`}
             >
               <h2 className="text-2xl font-bold text-white mb-2">{card.title}</h2>
-              <p className="text-lg text-slate-300 mb-4">{card.desc}</p>
-              <span className="inline-block px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-sm font-semibold">
-                {t('comingSoon')}
+              {!preferences?.simplified_mode && (
+                <p className="text-lg text-slate-300 mb-4">{card.desc}</p>
+              )}
+              <span className="inline-block px-3 py-1 rounded-lg bg-slate-800 text-slate-200 text-sm font-semibold">
+                {card.route ? t('openNow') : t('comingSoon')}
               </span>
             </button>
           ))}

@@ -22,4 +22,10 @@ i18n.use(initReactI18next).init({
 
 document.documentElement.lang = savedLang
 
+// Central listener: automatically syncs localStorage and <html lang> whenever language changes
+i18n.on('languageChanged', (lng) => {
+  localStorage.setItem('saksham_lang', lng)
+  document.documentElement.lang = lng
+})
+
 export default i18n

@@ -1,7 +1,8 @@
 {
   "appName": "SAKSHAM",
   "tagline": "Together Towards Independence",
-  "selectLanguage": "Select Language",
+  "selectLanguage": "Interface Language",
+  "spokenLanguage": "Spoken Input Language",
   "loginTitle": "Sign In to SAKSHAM",
   "registerTitle": "Create Your Account",
   "fullName": "Full Name",
@@ -26,5 +27,20 @@
   "cardCommDesc": "Speech-to-text, text-to-speech, and Indian Sign Language",
   "cardEmergencyTitle": "Emergency Help & Settings",
   "cardEmergencyDesc": "SOS alerts, nearby help, language, and accessibility preferences",
-  "comingSoon": "Coming in next phase"
+  "comingSoon": "Coming in next phase",
+  "openNow": "Open Settings",
+  "settingsTitle": "Accessibility & Language Settings",
+  "backToDashboard": "Back to Dashboard",
+  "textSize": "Text Size",
+  "sizeNormal": "Normal",
+  "sizeLarge": "Large",
+  "sizeExtraLarge": "Extra Large",
+  "buttonSize": "Button Size",
+  "highContrast": "High Contrast Mode",
+  "simplifiedMode": "Simplified Mode",
+  "readAloud": "Read Feedback Aloud",
+  "enabled": "On",
+  "disabled": "Off",
+  "savedMessage": "Settings saved to your account.",
+  "saveError": "Could not save settings. Please try again."
 }

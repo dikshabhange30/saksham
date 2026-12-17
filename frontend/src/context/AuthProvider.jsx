@@ -10,12 +10,24 @@ function applyLanguage(langCode) {
   document.documentElement.lang = langCode
 }
 
+function applyAccessibility(prefs) {
+  const root = document.documentElement
+  root.setAttribute('data-font', prefs?.font_size || 'large')
+  root.setAttribute('data-btn', prefs?.button_size || 'large')
+  root.setAttribute('data-contrast', prefs?.high_contrast ? 'high' : 'normal')
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [preferences, setPreferences] = useState(null)
   const [loading, setLoading] = useState(() =>
     Boolean(localStorage.getItem('saksham_token')),
   )
+
+  // Apply font size, button size, and contrast whenever preferences change
+  useEffect(() => {
+    applyAccessibility(preferences)
+  }, [preferences])
 
   useEffect(() => {
     const token = localStorage.getItem('saksham_token')
@@ -63,7 +75,6 @@ export function AuthProvider({ children }) {
       email,
       password,
     })
-    // Immediately sign in after registration and sync chosen UI language to PostgreSQL
     await login(email, password)
     const currentLang = i18n.language
     if (['en', 'hi', 'mr'].includes(currentLang) && currentLang !== 'en') {

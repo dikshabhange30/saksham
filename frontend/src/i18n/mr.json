@@ -1,7 +1,8 @@
 {
   "appName": "सक्षम (SAKSHAM)",
   "tagline": "स्वावलंबनाकडे एकत्रित पाऊल",
-  "selectLanguage": "भाषा निवडा",
+  "selectLanguage": "इंटरफेस भाषा",
+  "spokenLanguage": "बोलण्याची भाषा (व्हॉइस इनपुट)",
   "loginTitle": "सक्षम मध्ये साइन इन करा",
   "registerTitle": "तुमचे खाते तयार करा",
   "fullName": "पूर्ण नाव",
@@ -26,5 +27,20 @@
   "cardCommDesc": "स्पीच-टू-टेक्स्ट, टेक्स्ट-टू-स्पीच आणि भारतीय सांकेतिक भाषा",
   "cardEmergencyTitle": "आपत्कालीन मदत व सेटिंग्ज",
   "cardEmergencyDesc": "SOS मदत, जवळची ठिकाणे, भाषा आणि अ‍ॅक्सेसिबिलिटी सेटिंग्ज",
-  "comingSoon": "पुढील टप्प्यात उपलब्ध"
+  "comingSoon": "पुढील टप्प्यात उपलब्ध",
+  "openNow": "सेटिंग्ज उघडा",
+  "settingsTitle": "अ‍ॅक्सेसिबिलिटी आणि भाषा सेटिंग्ज",
+  "backToDashboard": "डॅशबोर्डवर परत जा",
+  "textSize": "मजकुराचा आकार",
+  "sizeNormal": "सामान्य",
+  "sizeLarge": "मोठा",
+  "sizeExtraLarge": "खूप मोठा",
+  "buttonSize": "बटणाचा आकार",
+  "highContrast": "हाय कॉन्ट्रास्ट मोड",
+  "simplifiedMode": "सोपा मोड (Simplified Mode)",
+  "readAloud": "आवाजात वाचून दाखवा",
+  "enabled": "चालू",
+  "disabled": "बंद",
+  "savedMessage": "सेटिंग्ज तुमच्या खात्यात जतन झाल्या आहेत.",
+  "saveError": "सेटिंग्ज जतन करता आल्या नाहीत. कृपया पुन्हा प्रयत्न करा."
 }
