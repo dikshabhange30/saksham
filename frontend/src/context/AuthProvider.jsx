@@ -6,8 +6,6 @@ import { AuthContext } from './AuthContext'
 function applyLanguage(langCode) {
   if (!langCode) return
   i18n.changeLanguage(langCode)
-  localStorage.setItem('saksham_lang', langCode)
-  document.documentElement.lang = langCode
 }
 
 function applyAccessibility(prefs) {
@@ -24,7 +22,6 @@ export function AuthProvider({ children }) {
     Boolean(localStorage.getItem('saksham_token')),
   )
 
-  // Apply font size, button size, and contrast whenever preferences change
   useEffect(() => {
     applyAccessibility(preferences)
   }, [preferences])
@@ -56,6 +53,14 @@ export function AuthProvider({ children }) {
     }
   }, [])
 
+  const syncPreferences = (newPrefs) => {
+    if (!newPrefs) return
+    setPreferences(newPrefs)
+    if (newPrefs.ui_language) {
+      applyLanguage(newPrefs.ui_language)
+    }
+  }
+
   const login = async (email, password) => {
     const res = await api.post('/auth/login', { email, password })
     localStorage.setItem('saksham_token', res.data.access_token)
@@ -65,8 +70,7 @@ export function AuthProvider({ children }) {
       api.get('/users/me/preferences'),
     ])
     setUser(userRes.data)
-    setPreferences(prefsRes.data)
-    applyLanguage(prefsRes.data.ui_language)
+    syncPreferences(prefsRes.data)
   }
 
   const register = async (fullName, email, password) => {
@@ -84,10 +88,7 @@ export function AuthProvider({ children }) {
 
   const updatePreferences = async (updates) => {
     const res = await api.patch('/users/me/preferences', updates)
-    setPreferences(res.data)
-    if (updates.ui_language) {
-      applyLanguage(updates.ui_language)
-    }
+    syncPreferences(res.data)
     return res.data
   }
 
@@ -107,6 +108,7 @@ export function AuthProvider({ children }) {
         register,
         logout,
         updatePreferences,
+        syncPreferences,
       }}
     >
       {children}

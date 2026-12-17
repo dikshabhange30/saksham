@@ -23,7 +23,7 @@ function DashboardPage() {
       title: t('cardAssistantTitle'),
       desc: t('cardAssistantDesc'),
       accent: 'border-sky-400 hover:bg-sky-950/60',
-      route: null,
+      route: '/assistant',
     },
     {
       id: 'visual',
