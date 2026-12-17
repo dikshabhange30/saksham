@@ -1,0 +1,10 @@
+{
+  "appName": "SAKSHAM",
+  "tagline": "Together Towards Independence",
+  "selectLanguage": "Select Language",
+  "backendApi": "Backend API",
+  "database": "PostgreSQL Database",
+  "checking": "Checking...",
+  "connected": "Connected",
+  "error": "Not reachable (is FastAPI running?)"
+}

@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react'
-import axios from 'axios'
+import { useTranslation } from 'react-i18next'
+import api from './services/api'
+import LanguageSelector from './components/LanguageSelector'
 
 function App() {
+  const { t } = useTranslation()
   const [status, setStatus] = useState('checking')
   const [dbStatus, setDbStatus] = useState('unknown')
 
   useEffect(() => {
-    axios
-      .get('http://127.0.0.1:8000/api/v1/health')
+    api
+      .get('/health')
       .then((res) => {
         setStatus(res.data.status)
         setDbStatus(res.data.database)
@@ -19,13 +22,20 @@ function App() {
 
   return (
     <main className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-6">
-      <section className="max-w-lg w-full bg-slate-900 border-2 border-slate-700 rounded-2xl p-8 space-y-4">
-        <h1 className="text-4xl font-bold tracking-tight text-sky-400">
-          SAKSHAM
-        </h1>
-        <p className="text-xl text-slate-200">
-          Together Towards Independence
-        </p>
+      <section className="max-w-lg w-full bg-slate-900 border-2 border-slate-700 rounded-2xl p-8 space-y-6">
+        <div className="space-y-2">
+          <h1 className="text-4xl font-bold tracking-tight text-sky-400">
+            {t('appName')}
+          </h1>
+          <p className="text-xl text-slate-200">{t('tagline')}</p>
+        </div>
+
+        <div className="space-y-2">
+          <p className="text-sm uppercase tracking-wider text-slate-400 font-semibold">
+            {t('selectLanguage')}
+          </p>
+          <LanguageSelector />
+        </div>
 
         <div
           role="status"
@@ -33,18 +43,18 @@ function App() {
           className="pt-4 border-t border-slate-700 text-lg space-y-2"
         >
           <p>
-            Backend API:{' '}
+            {t('backendApi')}:{' '}
             <strong
               className={status === 'ok' ? 'text-emerald-400' : 'text-amber-400'}
             >
-              {status === 'checking' && 'Checking...'}
-              {status === 'ok' && 'Connected'}
-              {status === 'error' && 'Not reachable (is FastAPI running?)'}
+              {status === 'checking' && t('checking')}
+              {status === 'ok' && t('connected')}
+              {status === 'error' && t('error')}
             </strong>
           </p>
           {status === 'ok' && (
             <p>
-              PostgreSQL Database:{' '}
+              {t('database')}:{' '}
               <strong className="text-emerald-400">{dbStatus}</strong>
             </p>
           )}

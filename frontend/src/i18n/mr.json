@@ -1,0 +1,10 @@
+{
+  "appName": "सक्षम (SAKSHAM)",
+  "tagline": "स्वावलंबनाकडे एकत्रित पाऊल",
+  "selectLanguage": "भाषा निवडा",
+  "backendApi": "बॅकएंड API",
+  "database": "PostgreSQL डेटाबेस",
+  "checking": "तपासत आहे...",
+  "connected": "जोडलेले आहे",
+  "error": "संपर्क होऊ शकला नाही (FastAPI चालू आहे का?)"
+}
