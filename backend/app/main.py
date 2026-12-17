@@ -2,12 +2,16 @@ from fastapi import FastAPI, Depends
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 from app.db.database import get_db
+from app.api.v1 import auth
 
 app = FastAPI(
     title="SAKSHAM API",
     description="AI-Powered Universal Assistive Web Application Backend",
     version="1.0.0",
 )
+
+# Register API routers
+app.include_router(auth.router)
 
 
 @app.get("/")
