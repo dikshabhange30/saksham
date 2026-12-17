@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import text
 from app.db.database import get_db
 from app.api.v1 import auth, users
+from app.api.v1 import auth, users, assistant
 
 app = FastAPI(
     title="SAKSHAM API",
@@ -28,6 +29,7 @@ app.add_middleware(
 # Register API routers
 app.include_router(auth.router)
 app.include_router(users.router)
+app.include_router(assistant.router)
 
 
 @app.get("/")
