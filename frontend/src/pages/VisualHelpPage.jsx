@@ -5,19 +5,21 @@ import { useAuth } from '../hooks/useAuth'
 import api from '../services/api'
 import CameraCapture from '../components/CameraCapture'
 import OCRResult from '../components/OCRResult'
+import CurrencyResult from '../components/CurrencyResult'
 import { speakText, stopSpeaking } from '../utils/speech'
 
 function VisualHelpPage() {
   const { t, i18n } = useTranslation()
   const { preferences } = useAuth()
 
-  const [mode, setMode] = useState('scene') // 'scene' or 'ocr'
+  const [mode, setMode] = useState('scene') // 'scene' | 'ocr' | 'currency'
   const [selectedFile, setSelectedFile] = useState(null)
   const [previewUrl, setPreviewUrl] = useState('')
   const [question, setQuestion] = useState('')
   const [selectedOcrLang, setSelectedOcrLang] = useState('')
   const [sceneResult, setSceneResult] = useState(null)
   const [ocrResult, setOcrResult] = useState(null)
+  const [currencyResult, setCurrencyResult] = useState(null)
   const [processing, setProcessing] = useState(false)
   const [error, setError] = useState('')
 
@@ -51,6 +53,7 @@ function VisualHelpPage() {
     setPreviewUrl(URL.createObjectURL(file))
     setSceneResult(null)
     setOcrResult(null)
+    setCurrencyResult(null)
     setError('')
   }
 
@@ -81,7 +84,7 @@ function VisualHelpPage() {
         if (preferences?.read_aloud) {
           speakText(spokenMessage, speechLang)
         }
-      } else {
+      } else if (mode === 'ocr') {
         formData.append('language', activeOcrLang)
         const res = await api.post('/ocr/extract', formData)
         const data = res.data
@@ -92,21 +95,52 @@ function VisualHelpPage() {
             ? data.language
             : fallbackSpeechLang
 
-        // Speak extracted document text (or warning if blank/blurry)
         if (data.extracted_text) {
           speakText(data.extracted_text, speechLang)
         } else if (data.warning_message) {
           speakText(data.warning_message, fallbackSpeechLang)
         }
+      } else {
+        const res = await api.post('/currency/recognize', formData)
+        const data = res.data
+        setCurrencyResult(data)
+
+        const speechLang = data.language || fallbackSpeechLang
+        if (data.spoken_message) {
+          speakText(data.spoken_message, speechLang)
+        }
       }
     } catch (err) {
       const detail = err.response?.data?.detail
-      const fallbackErr = mode === 'scene' ? t('visualError') : t('ocrError')
+      const fallbackErr =
+        mode === 'scene'
+          ? t('visualError')
+          : mode === 'ocr'
+            ? t('ocrError')
+            : t('currencyError')
       setError(typeof detail === 'string' ? detail : fallbackErr)
     } finally {
       setProcessing(false)
     }
   }
+
+  const submitButtonLabel = () => {
+    if (processing) {
+      if (mode === 'scene') return t('analyzing')
+      if (mode === 'ocr') return t('extractingText')
+      return t('identifyingCurrency')
+    }
+    if (mode === 'scene') return `✨ ${t('describeButton')}`
+    if (mode === 'ocr') return `🔊 ${t('extractTextButton')}`
+    return `💵 ${t('identifyCurrencyButton')}`
+  }
+
+  const submitButtonStyle =
+    mode === 'scene'
+      ? 'bg-emerald-400 hover:bg-emerald-300 border-emerald-200'
+      : mode === 'ocr'
+        ? 'bg-sky-400 hover:bg-sky-300 border-sky-200'
+        : 'bg-amber-400 hover:bg-amber-300 border-amber-200'
 
   return (
     <div className="saksham-shell min-h-screen bg-slate-950 text-white p-6">
@@ -140,17 +174,17 @@ function VisualHelpPage() {
           🔒 {t('privacyNotice')}
         </p>
 
-        {/* Accessible Mode Switcher: Scene Description vs Document Reader (OCR) */}
+        {/* Accessible 3-Mode Switcher: Scene, Document OCR, Indian Currency */}
         <div
           role="group"
           aria-label={t('visualTitle')}
-          className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-4"
         >
           <button
             type="button"
             aria-pressed={mode === 'scene'}
             onClick={() => handleModeSwitch('scene')}
-            className={`min-h-[60px] px-6 py-4 rounded-2xl text-xl font-bold border-2 transition cursor-pointer focus:outline-none focus:ring-4 focus:ring-white ${
+            className={`min-h-[60px] px-5 py-4 rounded-2xl text-xl font-bold border-2 transition cursor-pointer focus:outline-none focus:ring-4 focus:ring-white ${
               mode === 'scene'
                 ? 'bg-emerald-400 text-slate-950 border-emerald-200'
                 : 'bg-slate-900 text-white border-slate-700 hover:border-emerald-400'
@@ -163,7 +197,7 @@ function VisualHelpPage() {
             type="button"
             aria-pressed={mode === 'ocr'}
             onClick={() => handleModeSwitch('ocr')}
-            className={`min-h-[60px] px-6 py-4 rounded-2xl text-xl font-bold border-2 transition cursor-pointer focus:outline-none focus:ring-4 focus:ring-white ${
+            className={`min-h-[60px] px-5 py-4 rounded-2xl text-xl font-bold border-2 transition cursor-pointer focus:outline-none focus:ring-4 focus:ring-white ${
               mode === 'ocr'
                 ? 'bg-sky-400 text-slate-950 border-sky-200'
                 : 'bg-slate-900 text-white border-slate-700 hover:border-sky-400'
@@ -171,10 +205,29 @@ function VisualHelpPage() {
           >
             📄 {t('modeReadDocument')}
           </button>
+
+          <button
+            type="button"
+            aria-pressed={mode === 'currency'}
+            onClick={() => handleModeSwitch('currency')}
+            className={`min-h-[60px] px-5 py-4 rounded-2xl text-xl font-bold border-2 transition cursor-pointer focus:outline-none focus:ring-4 focus:ring-white ${
+              mode === 'currency'
+                ? 'bg-amber-400 text-slate-950 border-amber-200'
+                : 'bg-slate-900 text-white border-slate-700 hover:border-amber-400'
+            }`}
+          >
+            💵 {t('modeIdentifyCurrency')}
+          </button>
         </div>
 
         {/* Reusable Camera & Upload Controls */}
         <section className="saksham-card p-6 rounded-2xl bg-slate-900 border-2 border-slate-700 space-y-5">
+          {mode === 'currency' && (
+            <p className="text-lg text-amber-200 font-medium">
+              💡 {t('currencyHint')}
+            </p>
+          )}
+
           <CameraCapture
             disabled={processing}
             onImageSelected={handleImageSelected}
@@ -191,7 +244,7 @@ function VisualHelpPage() {
                 className="w-full max-h-[380px] rounded-2xl border-2 border-slate-600 bg-black object-contain"
               />
 
-              {mode === 'scene' ? (
+              {mode === 'scene' && (
                 <div>
                   <label
                     htmlFor="visual-question"
@@ -209,7 +262,9 @@ function VisualHelpPage() {
                     className="w-full min-h-[56px] px-4 rounded-xl bg-slate-800 border-2 border-slate-600 text-white text-lg focus:outline-none focus:ring-4 focus:ring-sky-400"
                   />
                 </div>
-              ) : (
+              )}
+
+              {mode === 'ocr' && (
                 <div className="space-y-3">
                   <p className="text-lg font-semibold">
                     {t('ocrLanguageLabel')}
@@ -245,19 +300,9 @@ function VisualHelpPage() {
               <button
                 type="submit"
                 disabled={processing}
-                className={`w-full min-h-[64px] px-6 py-4 rounded-2xl text-slate-950 text-2xl font-bold border-2 cursor-pointer disabled:opacity-60 focus:outline-none focus:ring-4 focus:ring-white ${
-                  mode === 'scene'
-                    ? 'bg-emerald-400 hover:bg-emerald-300 border-emerald-200'
-                    : 'bg-sky-400 hover:bg-sky-300 border-sky-200'
-                }`}
+                className={`w-full min-h-[64px] px-6 py-4 rounded-2xl text-slate-950 text-2xl font-bold border-2 cursor-pointer disabled:opacity-60 focus:outline-none focus:ring-4 focus:ring-white ${submitButtonStyle}`}
               >
-                {processing
-                  ? mode === 'scene'
-                    ? t('analyzing')
-                    : t('extractingText')
-                  : mode === 'scene'
-                    ? `✨ ${t('describeButton')}`
-                    : `🔊 ${t('extractTextButton')}`}
+                {submitButtonLabel()}
               </button>
             </form>
           )}
@@ -340,6 +385,14 @@ function VisualHelpPage() {
         {mode === 'ocr' && (
           <OCRResult
             result={ocrResult}
+            fallbackSpeechLang={fallbackSpeechLang}
+          />
+        )}
+
+        {/* Indian Currency Recognition Output */}
+        {mode === 'currency' && (
+          <CurrencyResult
+            result={currencyResult}
             fallbackSpeechLang={fallbackSpeechLang}
           />
         )}

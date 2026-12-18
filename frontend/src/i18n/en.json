@@ -61,7 +61,7 @@
   "assistantError": "Could not reach SAKSHAM right now. Please try again.",
   "moduleUpcomingNotice": "That module will open automatically once we build it in the next phase.",
   "visualTitle": "Visual Help",
-  "visualSubtitle": "Capture a photo or upload an image to describe scenes or read documents aloud.",
+  "visualSubtitle": "Capture or upload a photo to describe scenes, read documents, or identify Indian currency notes.",
   "privacyNotice": "Privacy: Images are processed only in memory and are never saved on our server.",
   "openCamera": "Open Camera",
   "closeCamera": "Close Camera",
@@ -80,6 +80,7 @@
   "visualError": "Could not analyze this image. Please try another photo.",
   "modeDescribeScene": "Describe Scene",
   "modeReadDocument": "Read Document (OCR)",
+  "modeIdentifyCurrency": "Identify Currency",
   "ocrLanguageLabel": "Document Language",
   "ocrLangAuto": "Auto (EN + HI + MR)",
   "extractTextButton": "Read Document Aloud",
@@ -90,5 +91,13 @@
   "ocrNoTextFallback": "No readable text was detected in this photo.",
   "ocrError": "Could not extract text from this image. Please try another photo.",
   "copyText": "Copy Text",
-  "copiedText": "Copied!"
+  "copiedText": "Copied!",
+  "currencyHint": "Hold a single Indian Rupee note (₹10, ₹20, ₹50, ₹100, ₹200, or ₹500) flat in clear lighting.",
+  "identifyCurrencyButton": "Identify Currency Note",
+  "identifyingCurrency": "Checking currency note...",
+  "currencyResultTitle": "Detected Indian Banknote",
+  "currencyUncertainTitle": "Uncertain — Please Retake Photo",
+  "currencyDarkWarning": "Photo is too dark — please move to brighter light and try again.",
+  "currencyDisclaimerLabel": "Note",
+  "currencyError": "Could not check this currency image right now. Please try again."
 }
