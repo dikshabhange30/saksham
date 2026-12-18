@@ -76,6 +76,12 @@ function DashboardPage() {
           >
             ⚙️ {t('settingsButton')}
           </Link>
+          <Link
+            to="/reminders"
+            className="inline-flex items-center min-h-[48px] px-4 rounded-xl bg-slate-800 border-2 border-violet-400 text-violet-200 text-lg font-semibold hover:bg-violet-950 focus:outline-none focus:ring-4 focus:ring-white"
+          >
+            ⏰ {t('remindersButton')}
+          </Link>
           <button
             type="button"
             onClick={logout}
@@ -99,6 +105,28 @@ function DashboardPage() {
               onClick={() => handleCardClick(card)}
               className={`saksham-card text-left p-8 rounded-2xl bg-slate-900 border-2 transition cursor-pointer focus:outline-none focus:ring-4 focus:ring-white ${card.accent}`}
             >
+            <button
+              type="button"
+              onClick={() =>
+                handleCardClick({
+                  title: t('cardRemindersTitle'),
+                  route: '/reminders',
+                })
+              }
+              className="saksham-card w-full text-left p-6 rounded-2xl bg-slate-900 border-2 border-violet-400 hover:bg-violet-950/60 transition cursor-pointer flex flex-wrap items-center justify-between gap-4 focus:outline-none focus:ring-4 focus:ring-white"
+            >
+              <div>
+                <h2 className="text-2xl font-bold text-white mb-1">
+                  ⏰ {t('cardRemindersTitle')}
+                </h2>
+                {!preferences?.simplified_mode && (
+                  <p className="text-lg text-slate-300">{t('cardRemindersDesc')}</p>
+                )}
+              </div>
+              <span className="inline-block px-4 py-1.5 rounded-lg bg-slate-800 text-violet-200 text-sm font-semibold">
+                {t('openNow')}
+              </span>
+            </button>
               <h2 className="text-2xl font-bold text-white mb-2">
                 {card.title}
               </h2>

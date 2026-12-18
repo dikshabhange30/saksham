@@ -9,6 +9,7 @@ import AssistantPage from './pages/AssistantPage'
 import VisualHelpPage from './pages/VisualHelpPage'
 import CommunicationPage from './pages/CommunicationPage'
 import EmergencyPage from './pages/EmergencyPage'
+import RemindersPage from './pages/RemindersPage'
 
 function App() {
   return (
@@ -54,6 +55,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <EmergencyPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/reminders"
+            element={
+              <ProtectedRoute>
+                <RemindersPage />
               </ProtectedRoute>
             }
           />
