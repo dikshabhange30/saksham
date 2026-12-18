@@ -73,7 +73,7 @@ def test_assistant_navigation_intents(client, monkeypatch):
     cases = [
         ("Describe what is in front of me", "DESCRIBE_SCENE", "/visual"),
         ("Show sign language", "SPEECH_TO_SIGN", "/communication"),
-        ("Find nearest hospital", "FIND_NEARBY_PLACE", "/settings"),
+        ("Find nearest hospital", "FIND_NEARBY_PLACE", "/emergency"),
     ]
 
     for command_text, expected_intent, expected_route in cases:

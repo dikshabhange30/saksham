@@ -8,6 +8,7 @@ import SettingsPage from './pages/SettingsPage'
 import AssistantPage from './pages/AssistantPage'
 import VisualHelpPage from './pages/VisualHelpPage'
 import CommunicationPage from './pages/CommunicationPage'
+import EmergencyPage from './pages/EmergencyPage'
 
 function App() {
   return (
@@ -45,6 +46,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <CommunicationPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/emergency"
+            element={
+              <ProtectedRoute>
+                <EmergencyPage />
               </ProtectedRoute>
             }
           />

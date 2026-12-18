@@ -106,8 +106,8 @@ INTENT_ROUTER = {
     IntentType.SPEECH_TO_TEXT: _make_navigation_handler("/communication"),
     IntentType.TEXT_TO_SPEECH: _make_navigation_handler("/communication"),
     IntentType.SPEECH_TO_SIGN: _make_navigation_handler("/communication"),
-    IntentType.FIND_NEARBY_PLACE: _make_navigation_handler("/settings"),
-    IntentType.EMERGENCY_SOS: _make_navigation_handler("/settings"),
+    IntentType.FIND_NEARBY_PLACE: _make_navigation_handler("/emergency"),
+    IntentType.EMERGENCY_SOS: _make_navigation_handler("/emergency"),
     IntentType.CREATE_REMINDER: _make_navigation_handler("/dashboard"),
 }
 

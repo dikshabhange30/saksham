@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../hooks/useAuth'
 import LanguageSelector from '../components/LanguageSelector'
@@ -44,7 +44,7 @@ function DashboardPage() {
       title: t('cardEmergencyTitle'),
       desc: t('cardEmergencyDesc'),
       accent: 'border-rose-400 hover:bg-rose-950/60',
-      route: '/settings',
+      route: '/emergency',
     },
   ]
 
@@ -63,12 +63,19 @@ function DashboardPage() {
         <div>
           <h1 className="text-3xl font-bold text-sky-400">{t('appName')}</h1>
           <p className="text-lg text-slate-300">
-            {t('welcomeUser')}, <strong className="text-white">{user?.full_name}</strong>
+            {t('welcomeUser')},{' '}
+            <strong className="text-white">{user?.full_name}</strong>
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap items-center gap-3">
           <LanguageSelector onLanguageChange={handleLanguageChange} />
+          <Link
+            to="/settings"
+            className="inline-flex items-center min-h-[48px] px-4 rounded-xl bg-slate-800 border-2 border-sky-400 text-sky-200 text-lg font-semibold hover:bg-sky-950 focus:outline-none focus:ring-4 focus:ring-white"
+          >
+            ⚙️ {t('settingsButton')}
+          </Link>
           <button
             type="button"
             onClick={logout}
@@ -92,7 +99,9 @@ function DashboardPage() {
               onClick={() => handleCardClick(card)}
               className={`saksham-card text-left p-8 rounded-2xl bg-slate-900 border-2 transition cursor-pointer focus:outline-none focus:ring-4 focus:ring-white ${card.accent}`}
             >
-              <h2 className="text-2xl font-bold text-white mb-2">{card.title}</h2>
+              <h2 className="text-2xl font-bold text-white mb-2">
+                {card.title}
+              </h2>
               {!preferences?.simplified_mode && (
                 <p className="text-lg text-slate-300 mb-4">{card.desc}</p>
               )}
