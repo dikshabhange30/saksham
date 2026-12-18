@@ -5,7 +5,7 @@ from sqlalchemy import text
 from app.db.database import get_db
 from app.api.v1 import auth, users
 from app.api.v1 import auth, users, assistant
-from app.api.v1 import auth, users, assistant, visual, ocr
+from app.api.v1 import auth, users, assistant, visual, ocr, currency
 
 app = FastAPI(
     title="SAKSHAM API",
@@ -33,6 +33,7 @@ app.include_router(users.router)
 app.include_router(assistant.router)
 app.include_router(visual.router)
 app.include_router(ocr.router)
+app.include_router(currency.router)
 
 
 @app.get("/")
