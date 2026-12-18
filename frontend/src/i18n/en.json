@@ -61,7 +61,7 @@
   "assistantError": "Could not reach SAKSHAM right now. Please try again.",
   "moduleUpcomingNotice": "That module will open automatically once we build it in the next phase.",
   "visualTitle": "Visual Help",
-  "visualSubtitle": "Capture a photo or upload an image to hear what is in front of you.",
+  "visualSubtitle": "Capture a photo or upload an image to describe scenes or read documents aloud.",
   "privacyNotice": "Privacy: Images are processed only in memory and are never saved on our server.",
   "openCamera": "Open Camera",
   "closeCamera": "Close Camera",
@@ -77,5 +77,18 @@
   "visualResultTitle": "Scene Description",
   "objectsDetected": "Objects Detected",
   "safetyAlert": "Safety Note",
-  "visualError": "Could not analyze this image. Please try another photo."
+  "visualError": "Could not analyze this image. Please try another photo.",
+  "modeDescribeScene": "Describe Scene",
+  "modeReadDocument": "Read Document (OCR)",
+  "ocrLanguageLabel": "Document Language",
+  "ocrLangAuto": "Auto (EN + HI + MR)",
+  "extractTextButton": "Read Document Aloud",
+  "extractingText": "Reading document text...",
+  "ocrResultTitle": "Extracted Document Text",
+  "ocrConfidence": "Confidence",
+  "ocrBlurWarning": "Image appears blurry — try holding the camera steady in brighter light.",
+  "ocrNoTextFallback": "No readable text was detected in this photo.",
+  "ocrError": "Could not extract text from this image. Please try another photo.",
+  "copyText": "Copy Text",
+  "copiedText": "Copied!"
 }
