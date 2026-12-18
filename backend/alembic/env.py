@@ -7,7 +7,7 @@ from alembic import context
 
 from app.core.config import settings
 from app.db.database import Base
-import app.models  # noqa: F401 - loads all models so Alembic sees them
+from app.models import user, emergency     # noqa: F401 - loads all models so Alembic sees them
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
