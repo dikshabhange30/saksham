@@ -7,6 +7,7 @@ import DashboardPage from './pages/DashboardPage'
 import SettingsPage from './pages/SettingsPage'
 import AssistantPage from './pages/AssistantPage'
 import VisualHelpPage from './pages/VisualHelpPage'
+import CommunicationPage from './pages/CommunicationPage'
 
 function App() {
   return (
@@ -36,6 +37,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <VisualHelpPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/communication"
+            element={
+              <ProtectedRoute>
+                <CommunicationPage />
               </ProtectedRoute>
             }
           />

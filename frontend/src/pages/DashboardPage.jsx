@@ -37,7 +37,7 @@ function DashboardPage() {
       title: t('cardCommTitle'),
       desc: t('cardCommDesc'),
       accent: 'border-amber-400 hover:bg-amber-950/60',
-      route: null,
+      route: '/communication',
     },
     {
       id: 'emergency',

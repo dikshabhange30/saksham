@@ -21,7 +21,7 @@ const QUICK_COMMANDS = [
 ]
 
 // Routes that already exist in our app right now
-const READY_ROUTES = new Set(['/dashboard', '/settings', '/assistant', '/visual'])
+const READY_ROUTES = new Set(['/dashboard', '/settings', '/assistant', '/visual', '/communication',])
 
 function AssistantPage() {
   const { t, i18n } = useTranslation()
